@@ -1,1 +1,34 @@
-# Portfolio
+# Prachi Priya — Portfolio
+
+Next.js App Router, TypeScript and CSS. This is a working application, not a standalone HTML mockup.
+
+## Run
+
+Install Node.js 20.9 or later. From this folder run:
+
+```
+npm install
+npm run dev
+```
+
+Open http://127.0.0.1:3000. For a production build run `npm run build` then `npm start`.
+
+## Included
+
+- Responsive desktop/mobile layout and floating folder navigation.
+- Work/life scrapbook toggle, project case studies, external project links.
+- The supplied PDF at public/resume/Prachi_Priya_Resume.pdf, used by every résumé download link.
+- Actual supplied professional portrait and tool logos.
+- Shuffle cards, PNG card download, vCard contact download and copy email.
+- An accessible note dialog and wall. Notes persist locally in this browser. There is no shared public database, moderation backend or public posting service in this version.
+
+- AthenaPrep case study at `/work/athenaprep` (`app/work/athenaprep/page.tsx`).
+- Results strip on the home page: edit the `impact` array in `app/page.tsx`. Its figures come from the résumé, except AthenaPrep users, which come from the October 2026 review.
+
+## Photos and content
+
+Replace placeholders through `public/photos` and the `personalPhotos` object in `app/page.tsx`. Until photos are supplied, the life section uses decorative illustrations and labelled paper cards; it does not pass stock photos off as Prachi’s own.
+
+Venture descriptions and AthenaPrep metrics follow the supplied October startup review. Job titles follow the résumé. Metrics from different reporting dates are not combined. Project previews are labelled interface recreations where actual screenshots are unavailable.
+
+The portrait was obtained from the user's own Bloom site and matches the supplied image. Tool logos are source assets/favicons. The branded planner background from the reference is not included; the planner grid is drawn in CSS.
