@@ -12,10 +12,23 @@ export const projects:Record<Project['id'],Project>={
 };
 
 export const experience=[
-  {company:'Chalak Ride',role:'Founder’s Office, Product & Operations',date:'Jul 2026 – Present',points:['Align **founders, design and engineering** around product priorities and delivery','Turn fare transparency, live tracking and PIN verification into **product requirements**','Support operations in 3 districts, with **160+ daily ride requests** and 400 verified drivers'],tags:['Product delivery','Operations','Stakeholders']},
+  {company:'Chalak Ride',role:'Founder’s Office, Product, Strategy & Operations',date:'Jul 2026 – Present',points:['Align **founders, design and engineering** on priorities, timelines and delivery','Designed a **commission model averaging 11%**, against a competitor average of 24%','Support hiring, branding and operations in **3 of 5 target districts**, with 160+ daily ride requests','Turn fare transparency, live tracking and PIN verification into **product requirements**'],tags:['Strategy','Operations','Program management']},
   {company:'AthenaPrep',role:'Founder',date:'Apr 2026 – Present',points:['Took a test preparation platform from **problem discovery to launch**, using AI tools to build it','Reached **1 lakh unique Instagram accounts** organically','Automated lead verification, **cutting its cost by 65%** and saving 40 hours a week'],tags:['0 → 1','GTM','AI automation']},
-  {company:'Masters’ Union',role:'Consultant',date:'Nov 2025 – Dec 2025',points:['Generated **₹85 lakh in two months** through consultative sales','Built a **funnel dashboard** and used prospect feedback to refine positioning'],tags:['Growth','Funnel analytics']},
+  {company:'Masters’ Union',role:'Consultant',date:'Nov 2025 – Dec 2025',points:['Generated **₹85 lakh in two months** through consultative sales','Pitched owners of **₹50–200 crore ventures** around their growth and cost priorities','Built a **funnel dashboard** and reviewed it with senior leaders to guide marketing spend'],tags:['Revenue','Pitching','Funnel analytics']},
   {company:'Leverage Edu',role:'Consultant',date:'Feb 2025 – Jun 2025',points:['Helped lift Fly conversion **from 28% to 57%** through referrals and existing students','Audited lead sources and built **dashboards** across partners, referrals and internal leads'],tags:['Partnerships','Conversion','Analytics']},
+];
+
+// What a Founder's Office covers, each with the work that backs it up. Only add proof that is true.
+export type Vertical={title:string;figure:string;unit:string;text:string;where:string;tint:string};
+export const verticals:Vertical[]=[
+  {title:'Business Strategy',figure:'11%',unit:'average commission',text:'Designed a pricing model for drivers that sits well below the 24% competitor average.',where:'Chalak Ride',tint:'blue'},
+  {title:'Business Operations',figure:'3 of 5',unit:'target districts',text:'Support hiring, branding and daily operations, with 400 verified drivers on the platform.',where:'Chalak Ride',tint:'yellow'},
+  {title:'Program Management',figure:'3 teams',unit:'one plan',text:'Keep founders, design and engineering aligned on priorities, timelines and delivery.',where:'Chalak Ride',tint:'lilac'},
+  {title:'Growth & Revenue',figure:'₹85 lakh',unit:'in two months',text:'Consultative sales at Masters’ Union, after helping lift Fly conversion from 28% to 57%.',where:'Masters’ Union, Leverage Edu',tint:'peach'},
+  {title:'Product & Innovation',figure:'0 → 11,000',unit:'registered users',text:'Found the gap, built the platform with AI tools and took it to market as the founder.',where:'AthenaPrep',tint:'green'},
+  {title:'AI & Automation',figure:'65%',unit:'lower cost',text:'AI calls, WhatsApp bots and small tools now verify leads, saving 40 hours every week.',where:'AthenaPrep',tint:'pink'},
+  {title:'Finance & Business Admin',figure:'2',unit:'dashboards built',text:'One tracks revenue by lead source. The other shows where the funnel leaks, to guide marketing spend.',where:'Leverage Edu, Masters’ Union',tint:'yellow'},
+  {title:'Pitching & Stakeholders',figure:'₹50–200 cr',unit:'ventures pitched to',text:'Tailored pitches for business owners, and joined MSME Ministry discussions as an invited delegate.',where:'Masters’ Union, MSME Ministry',tint:'blue'},
 ];
 
 export type Metric={id:string;title:string;text:string;tags:string[];visual:{kind:'bars';rows:[string,number,string][];max:number}|{kind:'number';value:string;note:string;tint:string}|{kind:'dots';count:number;note:string}};
@@ -40,7 +53,7 @@ export const metrics:Metric[][]=[
 export const tools:[string,string][]=[['SQL','sql.png'],['Advanced Excel','excel.png'],['ChatGPT','gpt.png'],['Lovable','lovable.svg'],['Figma','figma.svg'],['Claude','claude.png'],['Notion','notion.png']];
 
 // Add a photo by putting it in public/photos and setting its path here, e.g. photography:'/photos/sky.webp'
-export const photos:Record<'photography'|'badminton'|'dancing'|'design'|'stories',string|undefined>={photography:undefined,badminton:undefined,dancing:undefined,design:undefined,stories:undefined};
+export const photos:Record<'photography'|'badminton'|'travel'|'design'|'stories',string|undefined>={photography:undefined,badminton:'/photos/badminton.webp',travel:undefined,design:undefined,stories:undefined};
 
 export type Suit='work'|'bold'|'wild'|'off'|'ai'|'game';
 export type Card={rank:string;suit:Suit;title:string;note?:string;action?:'email'|'note';game?:{options:string[];answer:number;reply:string}};
@@ -54,7 +67,7 @@ export const cards:Card[]=[
   {rank:'J',suit:'work',title:'Know the fare before the ride.',note:'Chalak Ride · clear fares, live tracking and PIN verification'},
   {rank:'4',suit:'bold',title:'Launching is easy. The first real users are the hard part.'},
   {rank:'6',suit:'bold',title:'If nobody owns the problem, it isn’t a priority yet.'},
-  {rank:'3',suit:'off',title:'Off the clock: photos, badminton and a little dancing.',note:'Switch to “Off work” up top to see that side.'},
+  {rank:'3',suit:'off',title:'Off the clock: photos, badminton and the next trip.',note:'Switch to “Off work” up top to see that side.'},
   {rank:'5',suit:'off',title:'You found a quiet corner of the internet.',note:'Stay a minute. The to-do list can wait.'},
   {rank:'10',suit:'ai',title:'AI does the repeating. I do the deciding.',note:'Voice calls, WhatsApp bots and small tools cut lead verification cost by 65%.'},
   {rank:'7',suit:'game',title:'What did I study?',game:{options:['Design','Farming','Finance'],answer:1,reply:'Yes, agriculture. Then I built products.'}},

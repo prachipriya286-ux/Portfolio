@@ -33,3 +33,7 @@ Replace placeholders through `public/photos` and the `photos` object in `compone
 Venture descriptions and AthenaPrep metrics follow the supplied October startup review. Job titles follow the résumé. Metrics from different reporting dates are not combined. Project previews are screenshots of the live sites, stored as WebP in `public/work`.
 
 The portrait was obtained from the user's own Bloom site and matches the supplied image. Tool logos are source assets/favicons. The branded planner background from the reference is not included; the planner grid is drawn in CSS.
+
+## Stickers
+
+Cut-outs in `public/stickers` were supplied by the site owner, some collaged on Pinterest. Check that each one is free to reuse, or replace it with an owned image.
