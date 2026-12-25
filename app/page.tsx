@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import {useEffect,useRef,useState} from 'react';
 import {ArrowRight,ArrowUp,ArrowUpRight,CalendarDays,Check,Copy,ExternalLink,Mail,StickyNote,X} from 'lucide-react';
-import Board,{Months,Polaroid} from '@/components/Board';
+import Board,{Months} from '@/components/Board';
 import Deck from '@/components/Deck';
 import Numbers from '@/components/Numbers';
 import Rich from '@/components/Rich';
@@ -69,8 +69,8 @@ export default function Home(){
     <div className="explayout"><div className="timeline">{experience.map(e=><article key={e.company}><h3><span>{e.company}</span></h3><p className="hand">{e.role}</p><p className="date"><CalendarDays size={20}/>{e.date}</p><ul>{e.points.map(p=><li key={p}><Rich text={p}/></li>)}</ul><div className="tags">{e.tags.map(t=><span key={t}>{t}</span>)}</div></article>)}
       <article className="next"><p className="washi">NEXT CHAPTER</p><h3><span>Open to work.</span></h3><p>A Founder’s Office or product role, where I can own a problem from the first question to the result.</p></article></div>
       <aside className="clipcol" aria-label="Notes from my desk"><div className="clipboard"><Clip className="clip top"/><Clip className="clip bottom"/><Star className="star"/><Bow className="bow"/>
-        <div className="snap s1"><Polaroid caption="Building things ♡"/></div>
-        <figure className="polaroid snap s2"><img src="/work/athena-practice.webp" alt="AthenaPrep practice screen" width={1400} height={715}/><figcaption>Learn. Ship. Repeat.</figcaption></figure>
+        <figure className="polaroid snap s1"><img src="/work/athena-practice.webp" alt="AthenaPrep practice screen" width={1400} height={715}/><figcaption>Learn. Ship. Repeat.</figcaption></figure>
+        <figure className="polaroid snap s2"><img src="/photos/delegate.webp" alt="Prachi wearing an AthenaPrep delegate badge at a women entrepreneurs’ conference" width={560} height={784}/><figcaption>Delegate day ♡</figcaption></figure>
         <figure className="polaroid snap s3"><img src="/work/kart.webp" alt="KartCompare results page" width={1400} height={875}/><figcaption>Compare everything!</figcaption></figure>
         <figure className="polaroid snap s4"><img src="/work/bloom.webp" alt="Bloom home page" width={1400} height={875}/><figcaption>Make space ♡</figcaption></figure>
         <div className="learnings hand"><span className="tape" aria-hidden="true"/><b>How I work:</b><ul><li>Problem before features</li><li>Ask better questions</li><li>Measure what matters</li><li>Keep shipping</li></ul></div>

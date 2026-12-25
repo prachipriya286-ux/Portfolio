@@ -6,7 +6,7 @@ import {Arrow,Book,Bulb,Camera,Flower,HeartBubble,Headphones,Notes,Pencil,Racket
 const months=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
 export function Months(){return <div className="months" aria-hidden="true">{months.map(m=><span key={m}>{m}</span>)}</div>}
 const Tape=()=><span className="tape" aria-hidden="true"/>;
-export function Polaroid({caption}:{caption?:string}){return <figure className="polaroid"><img src="/assets/portrait.webp" alt="Prachi Priya" width={640} height={640}/><figcaption>{caption??'♡'}</figcaption></figure>}
+export function Polaroid({caption,src='/assets/portrait.webp',alt='Prachi Priya'}:{caption?:string;src?:string;alt?:string}){return <figure className="polaroid"><img src={src} alt={alt} width={640} height={680}/><figcaption>{caption??'♡'}</figcaption></figure>}
 
 function Page({title,cells,children}:{title:string;cells:string[];children:React.ReactNode}){return <><div className="pagehead" aria-hidden="true"><b>••• {title}</b><i/></div><div className="cells" aria-hidden="true">{cells.map((c,i)=><span key={i}>{c}</span>)}</div><div className="graph" aria-hidden="true"/><Months/><span className="pagefoot" aria-hidden="true">PRACHI’S PLANNER</span>{children}</>}
 function ProjectNote({p,onOpen,wide=true}:{p:Project;onOpen:(p:Project)=>void;wide?:boolean}){return <button className={'pin pin-'+p.id} onClick={()=>onOpen(p)}><span className="pinhead"><span className="hand">{p.name}<ArrowUpRight/></span><small>{p.tags[0]}</small></span><span className={'pinview tint-'+p.id}><img src={`/work/${p.id}.webp`} alt="" width={1400} height={875} className={wide?'':'tall'}/></span></button>}
@@ -36,7 +36,8 @@ export default function Board({life,onOpen}:{life:boolean;onOpen:(p:Project)=>vo
       <p className="l l-fri hand">Just one more<br/>layout.</p><Pencil className="d d-pencil"/>
       <p className="l l-sat hand">How did they<br/>start up?</p><Book className="d d-book"/>
       <p className="l l-sun hand">Brain off.</p><HeartBubble className="d d-heart"/>
-      <div className="me life-me"><Polaroid caption="Off duty"/></div>
+      <div className="me life-me"><Polaroid caption="Off duty" src="/photos/festive.webp" alt="Prachi smiling under festive drapes and lanterns"/></div>
+      <div className="me life-out"><Polaroid caption="Evenings out" src="/photos/evening-out.webp" alt="Prachi in a denim jacket at an outdoor venue at night"/></div>
       <div className="speech"><span>Best ideas</span><b>show up</b><span>off the clock</span></div>
       <Flower className="flower life-flower"/>
       <Racket className="d d-racket"/>
