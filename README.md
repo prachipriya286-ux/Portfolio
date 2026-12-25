@@ -29,6 +29,6 @@ Open http://127.0.0.1:3000. For a production build run `npm run build` then `npm
 
 Replace placeholders through `public/photos` and the `personalPhotos` object in `app/page.tsx`. Until photos are supplied, the life section uses decorative illustrations and labelled paper cards; it does not pass stock photos off as Prachi’s own.
 
-Venture descriptions and AthenaPrep metrics follow the supplied October startup review. Job titles follow the résumé. Metrics from different reporting dates are not combined. Project previews are labelled interface recreations where actual screenshots are unavailable.
+Venture descriptions and AthenaPrep metrics follow the supplied October startup review. Job titles follow the résumé. Metrics from different reporting dates are not combined. Project previews are screenshots of the live sites, stored as WebP in `public/work`.
 
 The portrait was obtained from the user's own Bloom site and matches the supplied image. Tool logos are source assets/favicons. The branded planner background from the reference is not included; the planner grid is drawn in CSS.

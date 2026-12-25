@@ -13,6 +13,7 @@ export default function AthenaPrep(){return <main className="case">
  <h1>One place to prepare, start to finish.</h1>
  <p>AthenaPrep is a test preparation platform that brings study, practice, analytics and mentorship together. I founded it and took it from problem discovery to launch.</p>
  <dl><div><dt>Role</dt><dd>Founder</dd></div><div><dt>Timeline</dt><dd>Apr 2026 — Present</dd></div><div><dt>Status</dt><dd>Live</dd></div></dl>
+ <img className="caseshot" src="/work/athena.webp" alt="AthenaPrep home page, a CAT self-preparation system" width={1400} height={875}/>
 
  <h2>The problem</h2>
  <p>Exam preparation meant scattered tools, resources and guidance. Learners were spending energy on finding the next resource when they should have been preparing.</p>
@@ -20,6 +21,7 @@ export default function AthenaPrep(){return <main className="case">
  <h2>What I built</h2>
  <p>I used AI tools to build and launch the platform and website around one connected loop:</p>
  <ol className="loop">{loop.map(([t,d])=><li key={t}><b>{t}</b>{d}</li>)}</ol>
+ <div className="caseshots"><figure><img src="/work/athena-practice.webp" alt="Practice screen with a quantitative question, bookmarks and error patterns" width={1400} height={715} loading="lazy"/><figcaption>Practice, with bookmarks and error patterns</figcaption></figure><figure><img src="/work/athena-maps.webp" alt="Concept map for profit, loss and discount" width={1400} height={715} loading="lazy"/><figcaption>Concept maps for revision</figcaption></figure></div>
 
  <h2>How I grew it</h2>
  <p>I used the AIDA framework (attention, interest, desire, action) across three channels, LinkedIn, Instagram and WhatsApp, to build awareness, generate leads and turn registered users into paying ones.</p>
