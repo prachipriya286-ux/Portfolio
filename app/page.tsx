@@ -70,7 +70,7 @@ export default function Home(){
       <article className="next"><p className="washi">NEXT CHAPTER</p><h3><span>Open to work.</span></h3><p>A Founder’s Office or product role, where I can own a problem from the first question to the result.</p></article></div>
       <aside className="clipcol" aria-label="Notes from my desk"><div className="clipboard"><Clip className="clip top"/><Clip className="clip bottom"/><Star className="star"/><Bow className="bow"/>
         <figure className="polaroid snap s1"><img src="/work/athena-practice.webp" alt="AthenaPrep practice screen" width={1400} height={715}/><figcaption>Learn. Ship. Repeat.</figcaption></figure>
-        <figure className="polaroid snap s2"><img src="/photos/delegate.webp" alt="Prachi wearing an AthenaPrep delegate badge at a women entrepreneurs’ conference" width={600} height={780}/><figcaption>Delegate day ♡</figcaption></figure>
+        <figure className="polaroid snap s2"><img src="/photos/delegate.webp" alt="Prachi at the Women Entrepreneurs conference in New Delhi, wearing a delegate lanyard" width={600} height={780}/><figcaption>Delegate day ♡</figcaption></figure>
         <figure className="polaroid snap s3"><img src="/work/kart.webp" alt="KartCompare results page" width={1400} height={875}/><figcaption>Compare everything!</figcaption></figure>
         <figure className="polaroid snap s4"><img src="/work/bloom.webp" alt="Bloom home page" width={1400} height={875}/><figcaption>Make space ♡</figcaption></figure>
         <div className="learnings hand"><span className="tape" aria-hidden="true"/><b>How I work:</b><ul><li>Problem before features</li><li>Ask better questions</li><li>Measure what matters</li><li>Keep shipping</li></ul></div>
