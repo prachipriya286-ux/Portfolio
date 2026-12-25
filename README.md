@@ -20,14 +20,15 @@ Open http://127.0.0.1:3000. For a production build run `npm run build` then `npm
 - The supplied PDF at public/resume/Prachi_Priya_Resume.pdf, used by every résumé download link.
 - Actual supplied professional portrait and tool logos.
 - Shuffle cards, PNG card download, vCard contact download and copy email.
-- An accessible note dialog and wall. Notes persist locally in this browser. There is no shared public database, moderation backend or public posting service in this version.
+- A sticky-note dialog (write or doodle) and wall. Notes persist locally in this browser. There is no shared public database, moderation backend or public posting service in this version.
 
 - AthenaPrep case study at `/work/athenaprep` (`app/work/athenaprep/page.tsx`).
-- Results strip on the home page: edit the `impact` array in `app/page.tsx`. Its figures come from the résumé, except AthenaPrep users, which come from the October 2026 review.
+- All text, results, cards and hobbies live in `components/data.ts`. Figures come from the résumé, except AthenaPrep users and revenue, which come from the October 2026 review.
+- Colours and fonts are variables at the top of `app/globals.css`.
 
 ## Photos and content
 
-Replace placeholders through `public/photos` and the `personalPhotos` object in `app/page.tsx`. Until photos are supplied, the life section uses decorative illustrations and labelled paper cards; it does not pass stock photos off as Prachi’s own.
+Replace placeholders through `public/photos` and the `photos` object in `components/data.ts`. Until photos are supplied, the life section uses decorative illustrations and labelled paper cards; it does not pass stock photos off as Prachi’s own.
 
 Venture descriptions and AthenaPrep metrics follow the supplied October startup review. Job titles follow the résumé. Metrics from different reporting dates are not combined. Project previews are screenshots of the live sites, stored as WebP in `public/work`.
 
