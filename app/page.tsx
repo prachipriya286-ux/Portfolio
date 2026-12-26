@@ -1,14 +1,14 @@
 'use client';
 import Link from 'next/link';
 import {useEffect,useRef,useState} from 'react';
-import {ArrowRight,ArrowUp,ArrowUpRight,CalendarDays,Check,Copy,ExternalLink,Mail,StickyNote,X} from 'lucide-react';
+import {ArrowRight,ArrowUp,ArrowUpRight,CalendarDays,Check,Copy,ExternalLink,Mail,MessageCircle,Phone as PhoneIcon,StickyNote,X} from 'lucide-react';
 import Board,{Months} from '@/components/Board';
 import Deck from '@/components/Deck';
 import Numbers from '@/components/Numbers';
 import Rich from '@/components/Rich';
 import {NoteForm,useNotes,WallView} from '@/components/Wall';
 import {Book,Bow,Camera,Clip,Folder,Pencil,Plane,Shuttle,Star} from '@/components/Art';
-import {EMAIL,experience,LINKEDIN,photos,projects,RESUME,tools,verticals,type Project} from '@/components/data';
+import {EMAIL,experience,LINKEDIN,PHONE,photos,projects,RESUME,tools,verticals,type Project} from '@/components/data';
 
 type Modal={kind:'project';project:Project}|{kind:'write'}|{kind:'wall'}|null;
 const dock:[string,string,string,string][]=[['home','Home','#8fb8ef','#aecdf6'],['work','Work','#eda267','#f7c496'],['experience','Experience','#f3cf65','#f9e197'],['about','About','#fb8fc0','#fdb9d9']];
@@ -96,6 +96,7 @@ export default function Home(){
   <footer className="sitefooter"><div className="footseam" aria-hidden="true"/><div className="footgraph" aria-hidden="true"/><Months/>
     <div className="footgrid"><div className="contact"><img className="theend" src="/stickers/the-end.webp" alt="The end" width={834} height={206}/><img className="envelope" src="/stickers/envelope.webp" alt="" width={585} height={540}/><h2>Something to build?<br/><em>Let’s get it moving.</em></h2><p>I’m open to Founder’s Office roles. Tell me what you’re building, or just say hi.</p>
       <div className="pill email"><a href={'mailto:'+EMAIL}><Mail size={16}/>{EMAIL}</a><button onClick={copyEmail}>{copied?<Check size={16}/>:<Copy size={16}/>}<span>{copied?'Copied':'Copy'}</span></button></div>
+      <div className="pill email phoneline"><a href={'tel:+91'+PHONE} aria-label={`Call +91 ${PHONE}`}><PhoneIcon size={16}/>+91 {PHONE}</a><a className="wa" href={'https://wa.me/91'+PHONE} target="_blank" rel="noreferrer"><MessageCircle size={16}/>WhatsApp</a></div>
       <div className="footlinks"><a href={LINKEDIN} target="_blank" rel="noreferrer">LinkedIn<ArrowUpRight size={12}/></a><a href={RESUME} download="Prachi_Priya_Resume.pdf">Résumé<ArrowUpRight size={12}/></a></div>
       <div className="wallrow"><button className="yellownote" onClick={()=>setModal({kind:'write'})}><StickyNote size={16}/>Leave a note on my wall</button><button className="seewall" onClick={()=>setModal({kind:'wall'})}>see the wall{notes.length?` (${notes.length})`:''}<ArrowRight size={14}/></button></div></div>
       <Deck onNote={()=>setModal({kind:'write'})}/></div>
