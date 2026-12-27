@@ -21,7 +21,7 @@ export default function AthenaPrep(){return <main className="casepage"><div clas
       <h2>What I built</h2>
       <p>I used AI tools to build and launch the platform and website around one connected loop:</p>
       <ol>{loop.map(([t,d])=><li key={t}><b>{t}</b>{d}</li>)}</ol>
-      <div className="shotpair"><figure><div className="shotframe"><img src="/work/athena-practice.webp" alt="Practice screen with a quantitative question, bookmarks and error patterns" width={1400} height={715} loading="lazy"/></div><figcaption>Practice, with bookmarks and error patterns</figcaption></figure><figure><div className="shotframe"><img src="/work/athena-maps.webp" alt="Concept map for profit, loss and discount" width={1400} height={715} loading="lazy"/></div><figcaption>Concept maps for revision</figcaption></figure></div>
+      <div className="shotpair"><figure><div className="shotframe"><img src="/work/athena-practice.webp" alt="Practice screen with VARC, Quant and DILR sets, bookmarks and an error logbook, sample data" width={1400} height={769} loading="lazy"/></div><figcaption>Practice by section, with bookmarks and an error logbook</figcaption></figure><figure><div className="shotframe"><img src="/work/athena-mocks.webp" alt="Mock analysis page with a topic by topic breakdown, sample data" width={1400} height={769} loading="lazy"/></div><figcaption>Mock analysis, topic by topic</figcaption></figure></div>
       <h2>How I grew it</h2>
       <p>I used the AIDA framework (attention, interest, desire, action) across three channels, LinkedIn, Instagram and WhatsApp, to build awareness, generate leads and turn registered users into paying ones.</p>
       <h2>Automating lead verification</h2>
