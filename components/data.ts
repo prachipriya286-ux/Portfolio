@@ -8,7 +8,7 @@ export const RESUME='/resume/Prachi_Priya_Resume.pdf';
 export type Project={id:'athena'|'kart'|'bloom';slug:Slug;name:string;tag:string;alt:string;before:string;after:string};
 // **double asterisks** mark bold text. The full stories live in cases.ts.
 export const projects:Record<Project['id'],Project>={
-  athena:{id:'athena',slug:'athenaprep',name:'AthenaPrep',tag:'EdTech',alt:'AthenaPrep home page, a CAT self-preparation system',before:'Exam preparation meant scattered tools, resources and guidance.',after:'One affordable place to learn, practise and improve, with **3,000+ registered users** and **100+ paying customers** in six months.'},
+  athena:{id:'athena',slug:'athenaprep',name:'AthenaPrep',tag:'EdTech',alt:'AthenaPrep home page, a CAT self-preparation system',before:'Exam preparation meant scattered tools, resources and guidance.',after:'One affordable place to learn, practise and improve, with mentors from IIMs. **3,000+ registered users** and **100+ paying customers** in six months.'},
   kart:{id:'kart',slug:'kartcompare',name:'KartCompare',tag:'Commerce',alt:'KartCompare electronics page with search, the stores it compares and top savings',before:'Comparing prices and stock meant switching between one shopping site after another.',after:'**One search** to compare options, then go to the store you choose. A beta, with sample prices.'},
   bloom:{id:'bloom',slug:'bloom',name:'Bloom',tag:'Productivity',alt:'Bloom on a phone, with its planner and focus timer',before:'Tasks, habits and focus lived in separate tools.',after:'**One calm planner** for routines, goals, money and memories. MVP in development.'},
 };
@@ -24,12 +24,12 @@ export const experience:Job[]=[
 // What a Founder's Office covers, each with the work that backs it up. Only add proof that is true.
 export type Vertical={slug:Slug;title:string;figure:string;unit:string;text:string;where:string;tint:string};
 export const verticals:Vertical[]=[
-  {slug:'chalak-ride',title:'Business Strategy',figure:'2 markets',unit:'found and entered',text:'Spotted the gap in test prep as a founder, and worked on taking a ride app into smaller cities.',where:'AthenaPrep, Chalak Ride',tint:'blue'},
+  {slug:'chalak-ride',title:'Business Strategy',figure:'2 markets',unit:'found and entered',text:'Found a gap in test prep and built AthenaPrep for it. Worked on bringing a ride app to smaller cities.',where:'AthenaPrep, Chalak Ride',tint:'blue'},
   {slug:'chalak-ride',title:'Business Operations',figure:'1,800',unit:'drivers onboarded',text:'Hired field executives and built the path from a driver’s application to their first ride.',where:'Chalak Ride, AthenaPrep',tint:'yellow'},
-  {slug:'athenaprep',title:'Product & Innovation',figure:'40+',unit:'features per product, on average',text:'Shipped after understanding who each product is for, and what they need from it.',where:'All four products',tint:'green'},
+  {slug:'athenaprep',title:'Product & Innovation',figure:'40+',unit:'features per product, on average',text:'I start by understanding who the user is, then plan the features around what they need.',where:'All four products',tint:'green'},
   {slug:'athenaprep',title:'Growth & Revenue',figure:'3,000+',unit:'users, with ₹0 on ads',text:'Organic growth at AthenaPrep, and ₹85 lakh generated in two months at Masters’ Union.',where:'AthenaPrep, Masters’ Union',tint:'peach'},
-  {slug:'athenaprep',title:'Finance',figure:'Day 1',unit:'break-even',text:'Set pricing and tracked revenue and expenses at AthenaPrep. Worked on commission economics at Chalak Ride.',where:'AthenaPrep, Chalak Ride',tint:'yellow'},
-  {slug:'chalak-ride',title:'Fundraising & Investor Relations',figure:'In progress',unit:'the current raise',text:'Working on the pitch deck and reaching out to investors. Campus Fund also came to us, inbound.',where:'Chalak Ride',tint:'lilac'},
+  {slug:'athenaprep',title:'Finance',figure:'Day 1',unit:'break-even',text:'Set prices and tracked revenue and expenses at AthenaPrep. Worked on driver commission at Chalak Ride.',where:'AthenaPrep, Chalak Ride',tint:'yellow'},
+  {slug:'chalak-ride',title:'Fundraising & Investor Relations',figure:'In progress',unit:'Chalak Ride’s raise',text:'Working on Chalak Ride’s pitch deck and investor outreach. Campus Fund reached out to us for AthenaPrep.',where:'Chalak Ride, AthenaPrep',tint:'lilac'},
   {slug:'chalak-ride',title:'Cross-functional Programs',figure:'1 plan',unit:'for every team',text:'Keep founders, product, development and field teams moving together, and led an intern team of my own.',where:'Chalak Ride, AthenaPrep',tint:'blue'},
   {slug:'athenaprep',title:'AI & Business Transformation',figure:'65%',unit:'cheaper lead checks',text:'AI calls, WhatsApp bots and small tools now verify leads, saving 40 hours every week.',where:'AthenaPrep',tint:'pink'},
 ];
@@ -45,17 +45,17 @@ export type Metric={id:string;title:string;text:string;tags:string[];visual:{kin
 export const metrics:Metric[][]=[
   [
     {id:'fly',title:'More enquiries became students',text:'Fly conversion, helped by referrals and existing students.',tags:['Leverage Edu','Conversion'],visual:{kind:'bars',max:60,rows:[['Before',28,'28%'],['After',57,'57%']]}},
-    {id:'users',title:'From zero to first users',text:'Registered on AthenaPrep within six months.',tags:['AthenaPrep','Growth'],visual:{kind:'number',value:'3,000+',note:'registered users',tint:'blue'}},
-    {id:'requests',title:'Rides people ask for daily',text:'Requests on the platform I help run, across 3 districts.',tags:['Chalak Ride','Operations'],visual:{kind:'number',value:'160+',note:'ride requests a day',tint:'yellow'}},
+    {id:'users',title:'Students on AthenaPrep',text:'Registered on AthenaPrep within six months.',tags:['AthenaPrep','Growth'],visual:{kind:'number',value:'3,000+',note:'registered users',tint:'blue'}},
+    {id:'requests',title:'Daily ride requests',text:'Requests on the platform I help run, across 3 districts.',tags:['Chalak Ride','Operations'],visual:{kind:'number',value:'160+',note:'ride requests a day',tint:'yellow'}},
   ],
   [
-    {id:'sales',title:'Two months of good conversations',text:'Generated by qualifying prospects and selling consultatively.',tags:['Masters’ Union','Sales'],visual:{kind:'number',value:'₹85 lakh',note:'in two months',tint:'peach'}},
+    {id:'sales',title:'Revenue in two months',text:'Generated by qualifying prospects and selling consultatively.',tags:['Masters’ Union','Sales'],visual:{kind:'number',value:'₹85 lakh',note:'in two months',tint:'peach'}},
     {id:'cost',title:'Checking a lead got cheaper',text:'AI voice calls, WhatsApp bots and small tools I built.',tags:['AthenaPrep','AI automation'],visual:{kind:'bars',max:100,rows:[['Manual',100,'100%'],['Automated',35,'35%']]}},
     {id:'revenue',title:'A product people pay for',text:'AthenaPrep crossed break-even on launch day.',tags:['AthenaPrep','Revenue'],visual:{kind:'number',value:'100+',note:'paying customers',tint:'pink'}},
   ],
   [
-    {id:'hours',title:'A whole work week back, weekly',text:'Manual hours saved by automating lead verification.',tags:['AthenaPrep','Operations'],visual:{kind:'dots',count:40,note:'40 hours, every week'}},
-    {id:'reach',title:'Reach without an ad budget',text:'AthenaPrep has spent ₹0 on paid advertising.',tags:['AthenaPrep','GTM'],visual:{kind:'number',value:'200K+',note:'LinkedIn impressions',tint:'green'}},
+    {id:'hours',title:'40 hours saved every week',text:'Lead verification used to be manual. AI calls, bots and small tools do it now.',tags:['AthenaPrep','Operations'],visual:{kind:'dots',count:40,note:'40 hours, every week'}},
+    {id:'reach',title:'Reach without paid ads',text:'AthenaPrep has spent ₹0 on paid advertising.',tags:['AthenaPrep','GTM'],visual:{kind:'number',value:'200K+',note:'LinkedIn impressions',tint:'green'}},
     {id:'commission',title:'A fairer cut for drivers',text:'The commission model I designed, next to larger platforms. Rates are approximate.',tags:['Chalak Ride','Pricing'],visual:{kind:'bars',max:26,rows:[['Larger apps',24,'20–24%'],['Chalak',11,'~11%']]}},
   ],
 ];
@@ -65,8 +65,8 @@ export const tools:[string,string][]=[['Next.js','nextjs'],['TypeScript','typesc
 
 export const questions:[string,string][]=[
   ['Where are you based, and are you open to relocating?','I’m based in Gurugram, and **yes, I’m ready to relocate anywhere**. I’m fine with both **hybrid and on-site** work.'],
-  ['What kind of work do you want to do next?','A **Founder’s Office role**, or a Chief of Staff, strategy, operations or growth role close to the founders. I want to own a problem from start to finish. I enjoy work that moves between strategy, operations, growth and product, and I’m happiest when the problem doesn’t fit neatly into one team.'],
-  ['How do you work, and what tools do you use?','I start with the problem, agree on the number that should change, then ship a small version and improve it. I use **Claude and ChatGPT** to move faster, **Notion and Excel** to plan and track, **SQL and Google Analytics** to check what’s working, and **Figma, Next.js, Supabase and Vercel** to build. If a task keeps repeating, I automate it.'],
+  ['What kind of work do you want to do next?','A **Founder’s Office role**, or a Chief of Staff, strategy, operations or growth role close to the founders. I want to own a problem from start to finish. I like it when my week has a bit of everything: strategy, operations, growth and product.'],
+  ['How do you work, and what tools do you use?','I first try to understand the problem and what we want to improve. Then I build a small version, see how people use it and keep fixing it. I use **Claude and ChatGPT** to move faster, **Notion and Excel** to plan and track, **SQL and Google Analytics** to check what’s working, and **Figma, Next.js, Supabase and Vercel** to build. If a task keeps repeating, I automate it.'],
 ];
 
 // Add a photo by putting it in public/photos and setting its path here, e.g. photography:'/photos/sky.webp'
@@ -86,7 +86,7 @@ export const cards:Card[]=[
   {rank:'6',suit:'bold',title:'If nobody owns the problem, it isn’t a priority yet.'},
   {rank:'3',suit:'off',title:'Off the clock: photos, badminton and the next trip.',note:'Switch to “Off work” up top to see that side.'},
   {rank:'5',suit:'off',title:'You found a quiet corner of the internet.',note:'Stay a minute. The to-do list can wait.'},
-  {rank:'10',suit:'ai',title:'AI does the repeating. I do the deciding.',note:'Voice calls, WhatsApp bots and small tools cut lead verification cost by 65%.'},
+  {rank:'10',suit:'ai',title:'If I do it twice, I try to automate it.',note:'Voice calls, WhatsApp bots and small tools cut lead verification cost by 65%.'},
   {rank:'7',suit:'game',title:'Where did AthenaPrep find its first users?',game:{options:['Paid ads','Communities','Cold calls'],answer:1,reply:'Yes. Reddit, Discord, WhatsApp and Telegram.'}},
   {rank:'8',suit:'game',title:'Fly conversion went from 28% to…',game:{options:['41%','57%','72%'],answer:1,reply:'57%. Referrals did a lot of the work.'}},
   {rank:'★',suit:'wild',title:'What’s the one problem your team keeps postponing?',note:'Tell me about it. I like those.',action:'email'},
