@@ -28,14 +28,17 @@ function BeforeAfter({labels=['Before','After'],before,after}:{labels?:[string,s
 const Read=()=><span className="read"><b>Read</b><ArrowUpRight size={14}/></span>;
 
 export default function Home(){
-  const [life,setLife]=useState(false),[active,setActive]=useState('home'),[atEnd,setAtEnd]=useState(false),[scrolled,setScrolled]=useState(false),[modal,setModal]=useState<Modal>(null),[copied,setCopied]=useState(false),[toast,setToast]=useState(''),[notes,setNotes]=useNotes();
+  const [life,setLife]=useState(false),[active,setActive]=useState('home'),[atEnd,setAtEnd]=useState(false),[covered,setCovered]=useState(false),[scrolled,setScrolled]=useState(false),[modal,setModal]=useState<Modal>(null),[copied,setCopied]=useState(false),[toast,setToast]=useState(''),[notes,setNotes]=useNotes();
   const dialog=useRef<HTMLDialogElement>(null);
   useEffect(()=>{
     const sections=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setActive(({projects:'work',office:'work',numbers:'work',recognition:'about',questions:'about'} as Record<string,string>)[e.target.id]??e.target.id)}),{rootMargin:'-15% 0px -70% 0px'});
     document.querySelectorAll('section[id]').forEach(s=>sections.observe(s));
     const end=new IntersectionObserver(([e])=>setAtEnd(e.isIntersecting),{rootMargin:'0px 0px -25% 0px'});end.observe(document.querySelector('footer.sitefooter')!);
-    const onScroll=()=>setScrolled(scrollY>8);onScroll();addEventListener('scroll',onScroll,{passive:true});
-    return()=>{sections.disconnect();end.disconnect();removeEventListener('scroll',onScroll)};
+    const bar=document.querySelector<HTMLElement>('.dock')!,side=matchMedia('(min-width:1400px)');
+    // On wide screens the folders sit in the side margin. Step aside whenever part of the page is under them.
+    const isCovered=()=>{if(!side.matches)return false;const w=bar.offsetWidth,h=bar.offsetHeight,l=bar.offsetLeft,t=bar.offsetTop-h/2;return [...document.querySelectorAll('main img,main svg,main a,main button,main li,main article,main p,main h2,.boardwrap')].some(el=>{const r=el.getBoundingClientRect();return r.width>0&&r.left<l+w+4&&r.right>l&&r.top<t+h&&r.bottom>t&&!el.closest('.reel,.toolreel')})};
+    const onScroll=()=>{setScrolled(scrollY>8);setCovered(isCovered())};onScroll();addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
+    return()=>{sections.disconnect();end.disconnect();removeEventListener('scroll',onScroll);removeEventListener('resize',onScroll)};
   },[]);
   useEffect(()=>{const d=dialog.current;if(!d)return;if(modal&&!d.open)d.showModal();if(!modal&&d.open)d.close()},[modal]);
   useEffect(()=>{if(!toast)return;const t=setTimeout(()=>setToast(''),3200);return()=>clearTimeout(t)},[toast]);
@@ -46,7 +49,7 @@ export default function Home(){
 
   return <>
   <header className={'siteheader'+(scrolled?' scrolled':'')}><div><div className="identity"><a className="hand" href="#home">Prachi Priya</a><p><span className="role">Founder’s Office · Product, Strategy &amp; Growth</span><span className="open"><i className="dot"/>Open to work</span></p></div>
-    <div role="navigation" className={'dock'+(atEnd?' away':'')} aria-label="Sections">{dock.map(([id,label,back,front])=><a href={'#'+id} key={id} aria-current={active===id?'location':undefined}><Folder back={back} front={front}/><span>{label}</span></a>)}</div>
+    <div role="navigation" className={'dock'+(atEnd||covered?' away':'')} aria-label="Sections">{dock.map(([id,label,back,front])=><a href={'#'+id} key={id} aria-current={active===id?'location':undefined}><Folder back={back} front={front}/><span>{label}</span></a>)}</div>
     <nav aria-label="Contact links"><a className="offlink" href="#home" onClick={()=>setLife(true)}>Off work</a><a href={LINKEDIN} target="_blank" rel="noreferrer">LinkedIn</a><button onClick={copyEmail}>Email<span className="tip" role="status">{copied?'Copied':'Copy email'}</span></button><a href={RESUME} download="Prachi_Priya_Resume.pdf"><span className="long">Download </span>résumé</a></nav></div></header>
 
   <main>
