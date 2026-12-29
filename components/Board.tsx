@@ -20,7 +20,7 @@ export default function Board({life}:{life:boolean}){
       <ProjectNote p={projects.bloom}/>
       <ProjectNote p={projects.kart}/>
       <div className="usp"><Tape/><span>✿ Where I fit best</span><strong>The Founder’s Office</strong></div>
-      <div className="stickers">{[['lovable','Lovable'],['claude','Claude'],['chatgpt','ChatGPT'],['figma','Figma']].map(([f,n])=><img key={n} src={`/assets/tool-${f}.svg`} alt={n} width={64} height={64}/>)}</div>
+      <div className="stickers">{[['supabase','Supabase'],['claude','Claude'],['chatgpt','ChatGPT'],['figma','Figma']].map(([f,n])=><img key={n} src={`/assets/tool-${f}.svg`} alt={n} width={64} height={64}/>)}</div>
       <div className="stat stat-a"><Tape/><strong>11,000</strong><span>REGISTERED<br/>USERS</span></div>
       <div className="stat stat-b"><Tape/><strong>65%</strong><span>CHEAPER<br/>LEAD CHECKS</span></div>
       <img className="flower" src="/stickers/lily.webp" alt="" width={515} height={464}/>
@@ -38,8 +38,9 @@ export default function Board({life}:{life:boolean}){
       <p className="l l-fri hand">Just one more<br/>layout.</p><Pencil className="d d-pencil"/>
       <p className="l l-sat hand">How did they<br/>start up?</p><Book className="d d-book"/>
       <p className="l l-sun hand">Brain off.</p><img className="d d-heart" src="/stickers/evil-eye.webp" alt="" width={435} height={437}/>
-      <div className="me life-me"><Polaroid caption="Off duty" src="/photos/festive.webp" alt="Prachi smiling under festive drapes and lanterns"/></div>
-      <div className="me life-out"><Polaroid caption="Evenings out" src="/photos/evening-out.webp" alt="Prachi in a denim jacket at an outdoor venue at night"/></div>
+      <div className="me life-me"><Polaroid caption="Off duty" src="/photos/jaipur.webp" alt="Prachi in jeans in front of a painted palace gate in Jaipur"/></div>
+      <div className="me life-cocoa"><Polaroid caption="Hot chocolate first" src="/photos/hot-chocolate.webp" alt="Hot chocolate with a toasted marshmallow in a red cup"/></div>
+      <div className="me life-out"><Polaroid caption="Dessert counts" src="/photos/dessert.webp" alt="A slice of chocolate cake covered in sauce"/></div>
       <div className="speech"><span>Best ideas</span><b>show up</b><span>off the clock</span></div>
       <img className="flower life-flower" src="/stickers/blue-flower.webp" alt="" width={317} height={340}/>
       <img className="d d-racket" src="/stickers/main-character.webp" alt="" width={513} height={497}/>
