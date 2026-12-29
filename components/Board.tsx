@@ -1,5 +1,7 @@
 'use client';
+import Link from 'next/link';
 import {ArrowUpRight} from 'lucide-react';
+import {RidePhone} from './RideApp';
 import {projects,type Project} from './data';
 import {Arrow,Book,Bulb,Pencil,Plane,Shuttle} from './Art';
 
@@ -9,21 +11,21 @@ const Tape=()=><span className="tape" aria-hidden="true"/>;
 export function Polaroid({caption,src='/assets/portrait.webp',alt='Prachi Priya'}:{caption?:string;src?:string;alt?:string}){return <figure className="polaroid"><img src={src} alt={alt} width={640} height={680}/><figcaption>{caption??'♡'}</figcaption></figure>}
 
 function Page({title,cells,children}:{title:string;cells:string[];children:React.ReactNode}){return <><div className="pagehead" aria-hidden="true"><b>••• {title}</b><i/></div><div className="cells" aria-hidden="true">{cells.map((c,i)=><span key={i}>{c}</span>)}</div><div className="graph" aria-hidden="true"/><Months/><span className="pagefoot" aria-hidden="true">PRACHI’S PLANNER</span>{children}</>}
-function ProjectNote({p,onOpen,wide=true}:{p:Project;onOpen:(p:Project)=>void;wide?:boolean}){return <button className={'pin pin-'+p.id} onClick={()=>onOpen(p)}><span className="pinhead"><span className="hand">{p.name}<ArrowUpRight/></span><small>{p.tags[0]}</small></span><span className={'pinview tint-'+p.id}><img src={`/work/${p.id}.webp`} alt="" width={1400} height={875} className={wide?'':'tall'}/></span></button>}
+function ProjectNote({p}:{p:Project}){return <Link className={'pin pin-'+p.id} href={'/work/'+p.slug}><span className="pinhead"><span className="hand">{p.name}<ArrowUpRight/></span><small>{p.tag}</small></span><span className={'pinview tint-'+p.id}><img src={`/work/${p.id}.webp`} alt="" width={1400} height={875}/></span></Link>}
 
-export default function Board({life,onOpen}:{life:boolean;onOpen:(p:Project)=>void}){
+export default function Board({life}:{life:boolean}){
   return <div className="boardwrap"><div className="board" key={life?'life':'work'}>{!life?
     <Page title="THINGS IN PROGRESS" cells={['','MONDAY','TUESDAY','WEDNESDAY','THURSDAY','FRIDAY']}>
-      <ProjectNote p={projects.athena} onOpen={onOpen}/>
-      <ProjectNote p={projects.bloom} onOpen={onOpen}/>
-      <ProjectNote p={projects.kart} onOpen={onOpen}/>
+      <ProjectNote p={projects.athena}/>
+      <ProjectNote p={projects.bloom}/>
+      <ProjectNote p={projects.kart}/>
       <div className="usp"><Tape/><span>✿ Where I fit best</span><strong>The Founder’s Office</strong></div>
-      <div className="stickers">{[['lovable.svg','Lovable'],['claude.png','Claude'],['gpt.png','ChatGPT'],['figma.svg','Figma']].map(([f,n])=><img key={n} src={'/assets/'+f} alt={n} width={64} height={64}/>)}</div>
+      <div className="stickers">{[['lovable','Lovable'],['claude','Claude'],['chatgpt','ChatGPT'],['figma','Figma']].map(([f,n])=><img key={n} src={`/assets/tool-${f}.svg`} alt={n} width={64} height={64}/>)}</div>
       <div className="stat stat-a"><Tape/><strong>11,000</strong><span>REGISTERED<br/>USERS</span></div>
       <div className="stat stat-b"><Tape/><strong>65%</strong><span>CHEAPER<br/>LEAD CHECKS</span></div>
       <img className="flower" src="/stickers/lily.webp" alt="" width={515} height={464}/>
       <div className="me"><Polaroid/></div>
-      <a className="ridecard" href="#experience"><span className="hand">Chalak Ride<ArrowUpRight/></span><svg viewBox="0 0 200 150" aria-hidden="true"><path d="M0 36h200M0 92h200M52 0v150M128 0v150M0 134 200 8" stroke="#fff" strokeWidth="9"/><path d="M28 122C60 122 40 72 92 74s36-44 76-46" fill="none" stroke="#1c1c1c" strokeWidth="3" strokeDasharray="1 7" strokeLinecap="round"/><circle cx="28" cy="122" r="8" fill="#1c1c1c"/><circle cx="28" cy="122" r="3" fill="#fff"/><path d="M168 32c-9-12-13-17-13-23a13 13 0 0 1 26 0c0 6-4 11-13 23Z" fill="#dd7a3a"/><circle cx="168" cy="9" r="4.500" fill="#fff"/></svg><small>160+ ride requests a day</small></a>
+      <Link className="ridecard" href="/work/chalak-ride"><span className="hand">Chalak Ride<ArrowUpRight/></span><span className="rideview"><RidePhone screen="book"/><RidePhone screen="track"/></span><small>160+ ride requests a day</small></Link>
       <a className="stack" href="#numbers"><i/><i/><span className="stackview"><b>28%</b><em>→</em><b>57%</b></span><span className="hand">+ What changed</span></a>
       <p className="tapmore hand">Tap to<br/>see more<Arrow/></p>
     </Page>:

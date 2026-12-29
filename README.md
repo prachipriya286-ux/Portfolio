@@ -22,7 +22,8 @@ Open http://127.0.0.1:3000. For a production build run `npm run build` then `npm
 - Shuffle cards, PNG card download, vCard contact download and copy email.
 - A sticky-note dialog (write or doodle) and wall. Notes persist locally in this browser. There is no shared public database, moderation backend or public posting service in this version.
 
-- AthenaPrep case study at `/work/athenaprep` (`app/work/athenaprep/page.tsx`).
+- Case studies at `/work/<slug>`: text and numbers in `components/cases.ts`, one shared layout in `app/work/[slug]/page.tsx`.
+- `components/RideApp.tsx` draws the Chalak Ride phone screens. They are illustrations, with example places and fares.
 - All text, results, cards and hobbies live in `components/data.ts`. Figures come from the résumé, except AthenaPrep users and revenue, which come from the October 2026 review.
 - Colours and fonts are variables at the top of `app/globals.css`.
 
