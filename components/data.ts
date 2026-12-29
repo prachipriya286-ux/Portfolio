@@ -55,13 +55,13 @@ export const metrics:Metric[][]=[
   ],
   [
     {id:'features',title:'Features students can use',text:'From question banks and mocks to analysis and mentorship.',tags:['AthenaPrep','Product'],visual:{kind:'dots',count:40,note:'40+ features shipped'}},
-    {id:'reach',title:'Reach without paid ads',text:'AthenaPrep has spent ₹0 on paid advertising.',tags:['AthenaPrep','GTM'],visual:{kind:'number',value:'200K+',note:'LinkedIn impressions',tint:'green'}},
+    {id:'reach',title:'Reach without paid ads',text:'AthenaPrep has spent ₹0 on paid advertising.',tags:['AthenaPrep','GTM'],visual:{kind:'number',value:'25K',note:'LinkedIn impressions',tint:'green'}},
     {id:'commission',title:'A fairer cut for drivers',text:'The commission model I designed, next to larger platforms. Rates are approximate.',tags:['Chalak Ride','Pricing'],visual:{kind:'bars',max:26,rows:[['Larger apps',24,'20–24%'],['Chalak',11,'~11%']]}},
   ],
 ];
 
 // Official logos, from the iconify "logos" and "vscode-icons" sets and simple-icons. SQL has no logo of its own, so it uses PostgreSQL’s, the database behind Supabase.
-export const tools:[string,string][]=[['Next.js','nextjs'],['TypeScript','typescript'],['CSS','css'],['Supabase','supabase'],['SQL','sql'],['Vercel','vercel'],['Razorpay','razorpay'],['Brevo','brevo'],['Claude','claude'],['ChatGPT','chatgpt'],['Figma','figma'],['Notion','notion'],['Excel','excel'],['Analytics','analytics']];
+export const tools:[string,string][]=[['Excel','excel'],['SQL','sql'],['CRM','crm'],['Analytics','analytics'],['Claude','claude'],['ChatGPT','chatgpt'],['Notion','notion'],['Figma','figma'],['Brevo','brevo'],['Razorpay','razorpay'],['Supabase','supabase'],['Next.js','nextjs'],['TypeScript','typescript'],['CSS','css'],['Vercel','vercel']];
 
 export const questions:[string,string][]=[
   ['Where are you based, and are you open to relocating?','I’m based in Gurugram, and **yes, I’m ready to relocate anywhere**. I’m fine with both **hybrid and on-site** work.'],
