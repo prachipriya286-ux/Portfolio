@@ -202,6 +202,12 @@ main .experience h2,main .numbers h2,main .about h2{font-size:64px;line-height:8
 .about{position:relative}.lotus{position:absolute;width:128px;left:-122px;top:150px}@media(max-width:1300px){.lotus{display:none}}.t-photography .tileart img{width:74%;height:auto}
 .recap{display:block;width:210px;margin:auto}.theend{width:208px;margin-left:-4px;mix-blend-mode:multiply}.contact{position:relative}.envelope{position:absolute;width:132px;right:-34px;top:-44px;rotate:14deg;filter:drop-shadow(0 6px 7px #0003)}
 
+/* ---------- Questions ---------- */
+.questions{max-width:840px;margin:auto;padding:0 24px 128px}main .questions h2{font-size:64px;line-height:80px}
+.questions>div{margin-top:40px;display:grid;gap:14px}.questions details{border-radius:20px;background:var(--yellow-tint);transition:box-shadow .2s}.questions details:nth-child(2){background:var(--blue-tint)}.questions details:nth-child(3){background:var(--pink-tint)}.questions details:hover{box-shadow:0 8px 20px #0000000f}
+.questions summary{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 24px;cursor:pointer;list-style:none;border-radius:20px}.questions summary::-webkit-details-marker{display:none}.questions h3{font-size:19px;line-height:27px;color:var(--ink)}.questions summary svg{color:var(--body);transition:rotate .25s}.questions [open] summary svg{rotate:45deg}
+.questions details>p{padding:0 64px 24px 24px;font-size:17px;line-height:28px;font-weight:500;color:var(--slate)}.questions strong{color:var(--ink)}
+
 /* ---------- Footer ---------- */
 .sitefooter{position:relative;overflow:hidden;background:var(--paper)}
 .footseam{position:absolute;inset:0;background:linear-gradient(90deg,#0000 47%,#00000009 49%,#0000 51%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.03 .045' type='fractalNoise' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .42 0 0 0 0 .34 0 0 0 .15 -.03'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
@@ -315,7 +321,7 @@ dialog{border:0;padding:0;max-width:none;max-height:none;background:none;color:v
 /* ---------- Smaller screens ---------- */
 @media(max-width:1100px){
   .role{letter-spacing:.6px;font-size:11px}.siteheader nav>*+*{margin-left:26px}.siteheader nav>*+*:before{left:-15px}.siteheader .long,.siteheader .offlink{display:none}.siteheader nav .offlink+a{margin-left:0}.siteheader nav .offlink+a:before{content:none}
-  main h2{font-size:64px}main .experience h2,main .numbers h2,main .about h2{font-size:56px;line-height:64px}
+  main h2{font-size:64px}main .experience h2,main .numbers h2,main .about h2,main .questions h2{font-size:56px;line-height:64px}
   .officegrid{grid-template-columns:1fr 1fr}.officelily{width:84px;right:6px;top:70px}.envelope{right:-14px}
   .workgrid{gap:20px}.workcard{height:440px}.workcard .laptop{width:88%}.chip{max-width:calc(100% - 32px);font-size:13px}
   .read{padding:0;width:32px;height:32px;justify-content:center;opacity:1;translate:0}.read b{display:none}.chip{max-width:calc(100% - 76px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -327,7 +333,8 @@ dialog{border:0;padding:0;max-width:none;max-height:none;background:none;color:v
   .siteheader>div{height:76px;padding:9px 16px 0;align-items:flex-start;position:relative}.identity p{position:absolute;left:16px;right:16px;top:44px;font-size:10px;justify-content:space-between}.role{font-size:9.5px;letter-spacing:.2px}.identity p>*{white-space:nowrap}.identity>a{font-size:23px}.offlink,.long{display:none}.siteheader nav>*{font-size:11px;letter-spacing:.6px;padding:6px 0}.siteheader nav>*+*{margin-left:18px}.siteheader nav>*+*:before{content:none}.siteheader nav .offlink+a{margin-left:0}
   .hero{padding:28px 16px 0}h1{font-size:43px;line-height:.95}h1 br{display:none}.hero>p{font-size:16px;line-height:25px}.switchrow{flex-direction:column;align-items:center}.fliphint{position:static;margin-top:10px;font-size:19px}
   .boardwrap{--u:calc((100vw + 60px)/880);margin-left:-30px;margin-top:4px;height:calc(760*var(--u))}.hero{overflow-x:clip}
-  main h2,main .experience h2,main .numbers h2,main .about h2{font-size:46px;line-height:46px}
+  main h2,main .experience h2,main .numbers h2,main .about h2,main .questions h2{font-size:46px;line-height:46px}
+  .questions{padding:0 16px 80px}.questions>div{margin-top:28px;gap:12px}.questions summary{padding:18px}.questions h3{font-size:17px;line-height:24px}.questions details>p{padding:0 18px 20px;font-size:16px;line-height:26px}
   .wrap{padding:88px 16px 0}.work{padding-top:56px}.workgrid{grid-template-columns:1fr;margin-top:40px}.workcard,.workcard.wide{grid-column:auto;height:auto;padding:60px 12px 12px}
   .workcard .laptop,.workcard .phone{position:relative;left:auto;top:auto;inset:auto;translate:none;margin:0 auto}.workcard .laptop{width:96%}.laptop .base{height:16px}.workcard .phone{height:330px;overflow:hidden;border-radius:38px 38px 0 0}.workcard .ba{position:relative;left:auto;right:auto;bottom:auto}.ba{font-size:14px;line-height:20px}
   .experience{padding:100px 16px 0}.explayout{grid-template-columns:1fr;gap:0;margin-top:36px}.roles h3 b{font-size:20px}.washi{left:0}.clipboard{margin-bottom:30px}

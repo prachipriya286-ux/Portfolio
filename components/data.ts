@@ -57,6 +57,12 @@ export const metrics:Metric[][]=[
 // Official logos, from the iconify "logos" and "vscode-icons" sets and simple-icons. SQL has no logo of its own, so it uses PostgreSQL’s, the database behind Supabase.
 export const tools:[string,string][]=[['Next.js','nextjs'],['TypeScript','typescript'],['CSS','css'],['Supabase','supabase'],['SQL','sql'],['Vercel','vercel'],['Razorpay','razorpay'],['Brevo','brevo'],['Claude','claude'],['ChatGPT','chatgpt'],['Figma','figma'],['Notion','notion'],['Excel','excel'],['Analytics','analytics']];
 
+export const questions:[string,string][]=[
+  ['Where are you based, and are you open to relocating?','I’m based in Gurgaon, and **yes, I’m ready to relocate anywhere**. I’m fine with both **hybrid and on-site** work.'],
+  ['What kind of work do you want to do next?','A **Founder’s Office role**, close to the founders, where I can own a problem from start to finish. I enjoy work that moves between strategy, operations, growth and product, and I’m happiest when the problem doesn’t fit neatly into one team.'],
+  ['How do you work, and what tools do you use?','I start with the problem, agree on the number that should change, then ship a small version and improve it. I use **Claude and ChatGPT** to move faster, **Notion and Excel** to plan and track, **SQL and Google Analytics** to check what’s working, and **Figma, Next.js, Supabase and Vercel** to build. If a task keeps repeating, I automate it.'],
+];
+
 // Add a photo by putting it in public/photos and setting its path here, e.g. photography:'/photos/sky.webp'
 export const photos:Record<'photography'|'badminton'|'travel'|'design'|'stories',string|undefined>={photography:'/photos/fort.webp',badminton:'/photos/badminton.webp',travel:'/photos/window-seat.webp',design:undefined,stories:undefined};
 

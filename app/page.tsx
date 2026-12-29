@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import {useEffect,useRef,useState} from 'react';
-import {ArrowRight,ArrowUp,ArrowUpRight,Check,Copy,Mail,MessageCircle,Phone as PhoneIcon,StickyNote,X} from 'lucide-react';
+import {ArrowRight,ArrowUp,ArrowUpRight,Check,Copy,Mail,MessageCircle,Phone as PhoneIcon,Plus,StickyNote,X} from 'lucide-react';
 import Board,{Months} from '@/components/Board';
 import Deck from '@/components/Deck';
 import Numbers from '@/components/Numbers';
@@ -11,7 +11,7 @@ import {Laptop,Phone} from '@/components/Cover';
 import {RidePhone} from '@/components/RideApp';
 import {NoteForm,useNotes,WallView} from '@/components/Wall';
 import {Book,Camera,Folder,Pencil,Plane,Shuttle} from '@/components/Art';
-import {EMAIL,LINKEDIN,PHONE,photos,projects,RESUME,tools,verticals} from '@/components/data';
+import {EMAIL,LINKEDIN,PHONE,photos,projects,questions,RESUME,tools,verticals} from '@/components/data';
 
 type Modal={kind:'write'}|{kind:'wall'}|null;
 const dock:[string,string,string,string][]=[['home','Home','#8fb8ef','#aecdf6'],['work','Work','#eda267','#f7c496'],['experience','Experience','#f3cf65','#f9e197'],['about','About','#fb8fc0','#fdb9d9']];
@@ -30,7 +30,7 @@ export default function Home(){
   const [life,setLife]=useState(false),[active,setActive]=useState('home'),[atEnd,setAtEnd]=useState(false),[scrolled,setScrolled]=useState(false),[modal,setModal]=useState<Modal>(null),[copied,setCopied]=useState(false),[toast,setToast]=useState(''),[notes,setNotes]=useNotes();
   const dialog=useRef<HTMLDialogElement>(null);
   useEffect(()=>{
-    const sections=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setActive(e.target.id==='numbers'?'experience':e.target.id==='office'?'home':e.target.id)}),{rootMargin:'-15% 0px -70% 0px'});
+    const sections=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setActive(e.target.id==='numbers'?'experience':e.target.id==='office'?'home':e.target.id==='questions'?'about':e.target.id)}),{rootMargin:'-15% 0px -70% 0px'});
     document.querySelectorAll('section[id]').forEach(s=>sections.observe(s));
     const end=new IntersectionObserver(([e])=>setAtEnd(e.isIntersecting),{rootMargin:'0px 0px -25% 0px'});end.observe(document.querySelector('footer.sitefooter')!);
     const onScroll=()=>setScrolled(scrollY>8);onScroll();addEventListener('scroll',onScroll,{passive:true});
@@ -82,6 +82,10 @@ export default function Home(){
       <a className="tile t-resume" href={RESUME} download="Prachi_Priya_Resume.pdf"><h3>Check Out My Résumé</h3><img src="/resume/preview.webp" alt="First page of Prachi’s résumé" width={700} height={990} loading="lazy"/></a>
       <article className="tile t-tools"><h3>Some tools I work with</h3><div className="toolreel"><ul>{[0,1].flatMap(k=>tools.map(([name,file])=><li key={name+k} aria-hidden={k===1||undefined}><img src={`/assets/tool-${file}.svg`} alt="" width={40} height={40}/><span>{name}</span></li>))}</ul></div></article>
       </div><img className="lotus" src="/stickers/lotus.webp" alt="" width={373} height={1368}/>
+  </section>
+
+  <section id="questions" className="questions"><p className="eyebrow">Before you ask</p><h2>Questions, answered</h2>
+    <div>{questions.map(([q,a],i)=><details key={q} open={i===0}><summary><h3>{q}</h3><Plus size={22} aria-hidden="true"/></summary><p><Rich text={a}/></p></details>)}</div>
   </section>
   </main>
 
