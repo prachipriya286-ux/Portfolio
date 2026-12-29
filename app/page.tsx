@@ -5,6 +5,8 @@ import {ArrowRight,ArrowUp,ArrowUpRight,Check,Copy,Mail,MessageCircle,Phone as P
 import Board,{Months} from '@/components/Board';
 import Deck from '@/components/Deck';
 import Numbers from '@/components/Numbers';
+import Journey from '@/components/Journey';
+import Reveal from '@/components/Reveal';
 import Rich from '@/components/Rich';
 import Experience from '@/components/Experience';
 import {Laptop,Phone} from '@/components/Cover';
@@ -43,7 +45,7 @@ export default function Home(){
   const {athena,kart,bloom}=projects;
 
   return <>
-  <header className={'siteheader'+(scrolled?' scrolled':'')}><div><div className="identity"><a className="hand" href="#home">Prachi Priya</a><p><span className="role">Founder’s Office · Product, Growth &amp; Strategy</span><span className="open"><i className="dot"/>Open to work</span></p></div>
+  <header className={'siteheader'+(scrolled?' scrolled':'')}><div><div className="identity"><a className="hand" href="#home">Prachi Priya</a><p><span className="role">Founder’s Office · Product, Strategy &amp; Growth</span><span className="open"><i className="dot"/>Open to work</span></p></div>
     <nav aria-label="Contact links"><a className="offlink" href="#home" onClick={()=>setLife(true)}>Off work</a><a href={LINKEDIN} target="_blank" rel="noreferrer">LinkedIn</a><button onClick={copyEmail}>Email<span className="tip" role="status">{copied?'Copied':'Copy email'}</span></button><a href={RESUME} download="Prachi_Priya_Resume.pdf"><span className="long">Download </span>résumé</a></nav></div></header>
 
   <main>
@@ -51,7 +53,7 @@ export default function Home(){
     <h1>The <em>Business Generalist</em></h1>
     <p className="tagline hand">Strategy to execution. Ideas to outcomes.</p>
     <p>A cross-functional operator with experience building ventures, executing founder-led initiatives, developing digital products and driving business growth.</p>
-    <ul className="badges"><li><b>0 → 1 Builder</b><span>AthenaPrep, from an idea to 100+ paying customers</span></li><li><b>1 → 100 Scaler</b><span>Chalak Ride, live in 3 districts and growing to 5</span></li></ul>
+    <Journey/>
     <div className="switchrow"><div className="pill" role="group" aria-label="Scrapbook page"><button aria-pressed={!life} onClick={()=>setLife(false)}><img src="/assets/laptop.svg" alt=""/>At work</button><button aria-pressed={life} onClick={()=>setLife(true)}><img src="/assets/cup.svg" alt=""/>Off work</button></div><span className="hand fliphint">← {life?'Flip back to work':'Flip to see my off-hours'}</span></div>
     <Board life={life}/>
   </section>
@@ -97,10 +99,11 @@ export default function Home(){
   <section id="questions" className="questions"><p className="eyebrow">Before you ask</p><h2>Questions, answered</h2>
     <div>{questions.map(([q,a],i)=><details key={q} open={i===0}><summary><h3>{q}</h3><Plus size={22} aria-hidden="true"/></summary><p><Rich text={a}/></p></details>)}</div>
   </section>
+  <Reveal/>
   </main>
 
   <footer className="sitefooter"><div className="footseam" aria-hidden="true"/><div className="footgraph" aria-hidden="true"/><Months/>
-    <div className="footgrid"><div className="contact"><img className="theend" src="/stickers/the-end.webp" alt="The end" width={834} height={206}/><img className="envelope" src="/stickers/envelope.webp" alt="" width={585} height={540}/><h2>Something to build?<br/><em>Let’s get it moving.</em></h2><p>I’m open to Founder’s Office, Chief of Staff, strategy, operations and growth roles. Tell me what you’re building, or just say hi.</p>
+    <div className="footgrid"><div className="contact"><img className="theend" src="/stickers/the-end.webp" alt="The end" width={834} height={206}/><img className="envelope" src="/stickers/envelope.webp" alt="" width={585} height={540}/><h2>Something to build?<br/><em>Let’s get it moving.</em></h2><p>I’m open to Founder’s Office, Chief of Staff, product, strategy, growth and operations roles. Tell me what you’re building, or just say hi.</p>
       <div className="pill email"><a href={'mailto:'+EMAIL}><Mail size={16}/>{EMAIL}</a><button onClick={copyEmail}>{copied?<Check size={16}/>:<Copy size={16}/>}<span>{copied?'Copied':'Copy'}</span></button></div>
       <div className="pill email phoneline"><a href={'tel:+91'+PHONE} aria-label={`Call +91 ${PHONE}`}><PhoneIcon size={16}/>+91 {PHONE}</a><a className="wa" href={'https://wa.me/91'+PHONE} target="_blank" rel="noreferrer"><MessageCircle size={16}/>WhatsApp</a></div>
       <div className="footlinks"><a href={LINKEDIN} target="_blank" rel="noreferrer">LinkedIn<ArrowUpRight size={12}/></a><a href={RESUME} download="Prachi_Priya_Resume.pdf">Résumé<ArrowUpRight size={12}/></a></div>

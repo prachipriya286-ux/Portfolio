@@ -65,7 +65,7 @@ export const tools:[string,string][]=[['Next.js','nextjs'],['TypeScript','typesc
 
 export const questions:[string,string][]=[
   ['Where are you based, and are you open to relocating?','I’m based in Gurugram, and **yes, I’m ready to relocate anywhere**. I’m fine with both **hybrid and on-site** work.'],
-  ['What kind of work do you want to do next?','A **Founder’s Office role**, or a Chief of Staff, strategy, operations or growth role close to the founders. I want to own a problem from start to finish. I like it when my week has a bit of everything: strategy, operations, growth and product.'],
+  ['What kind of work do you want to do next?','A **Founder’s Office role**, or a Chief of Staff, product, strategy, growth or operations role close to the founders. I want to own a problem from start to finish. I like it when my week has a bit of everything: product, strategy, growth and operations.'],
   ['How do you work, and what tools do you use?','I first try to understand the problem and what we want to improve. Then I build a small version, see how people use it and keep fixing it. I use **Claude and ChatGPT** to move faster, **Notion and Excel** to plan and track, **SQL and Google Analytics** to check what’s working, and **Figma, Next.js, Supabase and Vercel** to build. If a task keeps repeating, I automate it.'],
 ];
 

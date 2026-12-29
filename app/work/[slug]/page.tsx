@@ -5,6 +5,7 @@ import {ArrowLeft,ArrowRight,Check,ExternalLink,Mail,TriangleAlert} from 'lucide
 import {caseHref,cases,type Block,type Case} from '@/components/cases';
 import {EMAIL} from '@/components/data';
 import {Cover} from '@/components/Cover';
+import Reveal from '@/components/Reveal';
 import Rich from '@/components/Rich';
 import {RidePhone} from '@/components/RideApp';
 
@@ -46,4 +47,4 @@ export default async function CasePage({params}:Props){
         <div className="caselinks">{c.link&&<a className="darkpill" href={c.link.href} target="_blank" rel="noreferrer">{c.link.label}<ExternalLink size={15}/></a>}<a className={c.link?'lightpill':'darkpill'} href={'mailto:'+EMAIL}><Mail size={15}/>Talk to me about this</a></div>
       </article></div>
     <section className="morecases"><p className="eyebrow">More case studies</p><div>{more.map(m=><More c={m} key={m.slug}/>)}</div><Link className="back" href="/#experience">See all my experience<ArrowRight size={16}/></Link></section>
-  </div></main>}
+  </div><Reveal/></main>}
