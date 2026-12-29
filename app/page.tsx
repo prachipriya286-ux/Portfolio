@@ -50,7 +50,8 @@ export default function Home(){
   <section id="home" className="hero">
     <h1>The <em>Business Generalist</em></h1>
     <p className="tagline hand">Strategy to execution. Ideas to outcomes.</p>
-    <p>A cross-functional operator with experience building ventures, executing founder-led initiatives, developing digital products and driving business growth. <strong>From 0→1 building to 1→100 scaling.</strong></p>
+    <p>A cross-functional operator with experience building ventures, executing founder-led initiatives, developing digital products and driving business growth.</p>
+    <ul className="badges"><li><b>0 → 1 Builder</b><span>AthenaPrep, from an idea to 100+ paying customers</span></li><li><b>1 → 100 Scaler</b><span>Chalak Ride, live in 3 districts and growing to 5</span></li></ul>
     <div className="switchrow"><div className="pill" role="group" aria-label="Scrapbook page"><button aria-pressed={!life} onClick={()=>setLife(false)}><img src="/assets/laptop.svg" alt=""/>At work</button><button aria-pressed={life} onClick={()=>setLife(true)}><img src="/assets/cup.svg" alt=""/>Off work</button></div><span className="hand fliphint">← {life?'Flip back to work':'Flip to see my off-hours'}</span></div>
     <Board life={life}/>
   </section>
