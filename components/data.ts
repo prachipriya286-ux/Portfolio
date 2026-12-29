@@ -61,7 +61,7 @@ export const metrics:Metric[][]=[
 ];
 
 // Official logos, from the iconify "logos" and "vscode-icons" sets and simple-icons. SQL has no logo of its own, so it uses PostgreSQL’s, the database behind Supabase.
-export const tools:[string,string][]=[['Excel','excel'],['SQL','sql'],['CRM','crm'],['Analytics','analytics'],['Claude','claude'],['ChatGPT','chatgpt'],['Notion','notion'],['Figma','figma'],['Brevo','brevo'],['Razorpay','razorpay'],['Supabase','supabase'],['Next.js','nextjs'],['TypeScript','typescript'],['CSS','css'],['Vercel','vercel']];
+export const tools:[string,string][]=[['Excel','excel'],['SQL','sql'],['Zoho CRM','crm'],['Analytics','analytics'],['Claude','claude'],['ChatGPT','chatgpt'],['Notion','notion'],['Figma','figma'],['Brevo','brevo'],['Razorpay','razorpay'],['Supabase','supabase'],['Next.js','nextjs'],['TypeScript','typescript'],['CSS','css'],['Vercel','vercel']];
 
 export const questions:[string,string][]=[
   ['Where are you based, and are you open to relocating?','I’m based in Gurugram, and **yes, I’m ready to relocate anywhere**. I’m fine with both **hybrid and on-site** work.'],
