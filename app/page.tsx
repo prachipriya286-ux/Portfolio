@@ -46,6 +46,7 @@ export default function Home(){
 
   return <>
   <header className={'siteheader'+(scrolled?' scrolled':'')}><div><div className="identity"><a className="hand" href="#home">Prachi Priya</a><p><span className="role">Founder’s Office · Product, Strategy &amp; Growth</span><span className="open"><i className="dot"/>Open to work</span></p></div>
+    <div role="navigation" className={'dock'+(atEnd?' away':'')} aria-label="Sections">{dock.map(([id,label,back,front])=><a href={'#'+id} key={id} aria-current={active===id?'location':undefined}><Folder back={back} front={front}/><span>{label}</span></a>)}</div>
     <nav aria-label="Contact links"><a className="offlink" href="#home" onClick={()=>setLife(true)}>Off work</a><a href={LINKEDIN} target="_blank" rel="noreferrer">LinkedIn</a><button onClick={copyEmail}>Email<span className="tip" role="status">{copied?'Copied':'Copy email'}</span></button><a href={RESUME} download="Prachi_Priya_Resume.pdf"><span className="long">Download </span>résumé</a></nav></div></header>
 
   <main>
@@ -91,7 +92,7 @@ export default function Home(){
   <section id="about" className="about"><p className="eyebrow">Beyond the work</p><h2>A little about me</h2>
     <div className="aboutcopy"><p>I like finding out why something isn’t working and fixing it. While building AthenaPrep, I did a bit of everything: product, pricing, growth, hiring and a lot of small daily work. That’s why I enjoy the Founder’s Office. There’s a new problem every week, and I get to work on all of it.</p><p>Away from the screen, I’m taking photos, playing badminton or planning the next trip. I also like design, and reading how founders made their hardest decisions.</p></div>
     <div className="bento">{hobbies.map(({id,title,line,Art})=><article key={id} className={'tile t-'+id}><h3>{title}</h3>{photos[id]?<><img className="tilephoto" src={photos[id]} alt="" width={660} height={666}/></>:<div className="tileart">{id==='photography'?<img src="/stickers/camera.webp" alt="" width={585} height={369}/>:<Art/>}<span className="hand">{line}</span></div>}</article>)}
-      <a className="tile t-resume" href={RESUME} download="Prachi_Priya_Resume.pdf"><h3>Check Out My Résumé</h3><img src="/resume/preview.webp" alt="First page of Prachi’s résumé" width={700} height={990} loading="lazy"/></a>
+      <a className="tile t-resume" href={RESUME} target="_blank" rel="noreferrer"><h3>Check Out My Résumé</h3><img src="/resume/preview.webp" alt="Prachi’s one-page résumé" width={1100} height={1424} loading="lazy"/></a>
       <article className="tile t-tools"><h3>Some tools I work with</h3><div className="toolreel"><ul>{[0,1].flatMap(k=>tools.map(([name,file])=><li key={name+k} aria-hidden={k===1||undefined}><img src={`/assets/tool-${file}.svg`} alt="" width={40} height={40}/><span>{name}</span></li>))}</ul></div></article>
       </div><img className="lotus" src="/stickers/lotus.webp" alt="" width={373} height={1368}/>
   </section>
@@ -111,8 +112,6 @@ export default function Home(){
       <Deck onNote={()=>setModal({kind:'write'})}/></div>
     <div className="colophon"><p>Built with Next.js, sticky notes and plenty of curiosity</p><div><p>© 2026 Prachi Priya</p><p className="sign">Powered by small steps and “just one more idea.”</p><a className="again" href="#home"><span>Once More <ArrowUp size={14}/></span></a></div></div>
   </footer>
-
-  <nav className={'dock'+(atEnd?' away':'')} aria-label="Sections">{dock.map(([id,label,back,front])=><a href={'#'+id} key={id} aria-current={active===id?'location':undefined}><Folder back={back} front={front}/><span>{label}</span></a>)}</nav>
 
   <dialog ref={dialog} className={modal?'d-'+modal.kind:''} onClose={close} onClick={e=>{if(e.target===e.currentTarget)close()}} aria-labelledby="dialog-title">
     {modal?.kind==='write'&&<NoteForm notes={notes} onClose={close} onSaved={n=>{setNotes(n);setModal({kind:'wall'})}}/>}

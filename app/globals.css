@@ -280,6 +280,10 @@ main .experience h2,main .numbers h2,main .about h2{font-size:64px;line-height:8
 .dock.away{translate:-50% 130px;opacity:0;visibility:hidden}
 .dock a{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:48px;font-size:12px;line-height:16px;font-weight:500;color:var(--nav)}.dock svg{width:41px;filter:drop-shadow(0 4px 5px #00000024);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}.dock a:hover svg{transform:translateY(-6px) scale(1.1)}.dock [aria-current]{color:#000;font-weight:700}
 
+/* On a computer the folders sit in the header, clear of the content */
+@media(min-width:1000px){.dock,.dock.away{position:static;translate:none;opacity:1;visibility:visible;gap:6px;padding:0;border:0;background:none;box-shadow:none}.dock a{gap:3px;min-width:66px;padding:5px 4px 4px;border-radius:12px;font-size:11.500px;line-height:14px;transition:background .2s}.dock svg{width:29px;filter:drop-shadow(0 2px 3px #0002)}.dock a:hover svg{transform:translateY(-2px) scale(1.06)}.dock a:hover,.dock [aria-current]{background:#f4f3f0}}
+@media(min-width:1000px) and (max-width:1300px){.role{letter-spacing:.6px;font-size:11px}.siteheader nav>*+*{margin-left:26px}.siteheader nav>*+*:before{left:-15px}.siteheader .long,.siteheader .offlink{display:none}.siteheader nav .offlink+a{margin-left:0}.siteheader nav .offlink+a:before{content:none}}
+
 /* ---------- Dialogs ---------- */
 dialog{border:0;padding:0;max-width:none;max-height:none;background:none;color:var(--ink);overflow:visible}dialog::backdrop{background:#1c1c1c40;backdrop-filter:blur(5px)}dialog[open]{animation:pop .28s cubic-bezier(.2,.9,.3,1.1)}@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.98)}}
 .closex{position:absolute;right:20px;top:20px;width:40px;height:40px;border-radius:50%;background:var(--soft);display:grid;place-items:center}
