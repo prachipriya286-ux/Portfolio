@@ -6,5 +6,5 @@ import '@fontsource/manrope/700.css';
 import '@fontsource/caveat/400.css';
 import '@fontsource/caveat/700.css';
 import './globals.css';
-export const metadata: Metadata = {title:'Prachi Priya — Founder’s Office: Strategy, Operations, Growth & AI',description:'Founder’s Office operator across strategy, operations, growth, product and AI automation. See my work at Chalak Ride and AthenaPrep.'};
+export const metadata: Metadata = {title:'Prachi Priya — The Business Generalist | Founder’s Office',description:'A cross-functional operator who builds ventures, executes founder-led initiatives, develops digital products and drives business growth.'};
 export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en"><body>{children}</body></html>}

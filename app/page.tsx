@@ -8,13 +8,12 @@ import Numbers from '@/components/Numbers';
 import Rich from '@/components/Rich';
 import Experience from '@/components/Experience';
 import {Laptop,Phone} from '@/components/Cover';
-import {RidePhone} from '@/components/RideApp';
 import {NoteForm,useNotes,WallView} from '@/components/Wall';
 import {Book,Camera,Folder,Pencil,Plane,Shuttle} from '@/components/Art';
-import {EMAIL,LINKEDIN,PHONE,photos,projects,questions,RESUME,tools,verticals} from '@/components/data';
+import {EMAIL,LINKEDIN,PHONE,photos,projects,questions,recognition,RESUME,tools,verticals} from '@/components/data';
 
 type Modal={kind:'write'}|{kind:'wall'}|null;
-const dock:[string,string,string,string][]=[['home','Home','#8fb8ef','#aecdf6'],['work','Work','#eda267','#f7c496'],['experience','Experience','#f3cf65','#f9e197'],['about','About','#fb8fc0','#fdb9d9']];
+const dock:[string,string,string,string][]=[['home','Home','#8fb8ef','#aecdf6'],['experience','Experience','#eda267','#f7c496'],['work','Work','#f3cf65','#f9e197'],['about','About','#fb8fc0','#fdb9d9']];
 const hobbies:{id:keyof typeof photos;title:string;line:string;Art:typeof Camera}[]=[
   {id:'photography',title:'Photography',line:'Little details worth keeping',Art:Camera},
   {id:'badminton',title:'Badminton',line:'A good rally is a good reset',Art:Shuttle},
@@ -30,7 +29,7 @@ export default function Home(){
   const [life,setLife]=useState(false),[active,setActive]=useState('home'),[atEnd,setAtEnd]=useState(false),[scrolled,setScrolled]=useState(false),[modal,setModal]=useState<Modal>(null),[copied,setCopied]=useState(false),[toast,setToast]=useState(''),[notes,setNotes]=useNotes();
   const dialog=useRef<HTMLDialogElement>(null);
   useEffect(()=>{
-    const sections=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setActive(e.target.id==='numbers'?'experience':e.target.id==='office'?'home':e.target.id==='questions'?'about':e.target.id)}),{rootMargin:'-15% 0px -70% 0px'});
+    const sections=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setActive(({projects:'work',office:'work',numbers:'work',recognition:'about',questions:'about'} as Record<string,string>)[e.target.id]??e.target.id)}),{rootMargin:'-15% 0px -70% 0px'});
     document.querySelectorAll('section[id]').forEach(s=>sections.observe(s));
     const end=new IntersectionObserver(([e])=>setAtEnd(e.isIntersecting),{rootMargin:'0px 0px -25% 0px'});end.observe(document.querySelector('footer.sitefooter')!);
     const onScroll=()=>setScrolled(scrollY>8);onScroll();addEventListener('scroll',onScroll,{passive:true});
@@ -49,35 +48,45 @@ export default function Home(){
 
   <main>
   <section id="home" className="hero">
-    <h1>I take a <em>founder’s priorities</em>{' '}<br/>and turn them into results.</h1>
-    <p>A Founder’s Office operator across <strong>strategy, operations, growth, product and AI automation.</strong> I’ve been the founder too, so I own the problem until it’s done.</p>
+    <h1>The <em>Business Generalist</em></h1>
+    <p className="tagline hand">Strategy to execution. Ideas to outcomes.</p>
+    <p>A cross-functional operator with experience building ventures, executing founder-led initiatives, developing digital products and driving business growth. <strong>From 0→1 building to 1→100 scaling.</strong></p>
     <div className="switchrow"><div className="pill" role="group" aria-label="Scrapbook page"><button aria-pressed={!life} onClick={()=>setLife(false)}><img src="/assets/laptop.svg" alt=""/>At work</button><button aria-pressed={life} onClick={()=>setLife(true)}><img src="/assets/cup.svg" alt=""/>Off work</button></div><span className="hand fliphint">← {life?'Flip back to work':'Flip to see my off-hours'}</span></div>
     <Board life={life}/>
   </section>
 
-  <section id="office" className="wrap office"><p className="eyebrow">Founder’s Office</p><h2>One role, every part of the business.</h2>
+  <section id="experience" className="experience"><p className="eyebrow">Professional experience</p><h2>Where Ideas Met Execution</h2>
+    <Experience/>
+  </section>
+
+  <section id="work" className="wrap work"><p className="eyebrow">Entrepreneurial venture</p><h2>AthenaPrep, built from zero</h2>
+    <div className="workgrid venture">
+      <Link className={cardClass('athena',true)} href="/work/athenaprep"><span className="chip">AthenaPrep • Founder & Business Builder</span><Read/><Laptop src="/work/athena.webp" alt={athena.alt}/><BeforeAfter before={athena.before} after={athena.after}/></Link>
+      <ul className="vstats">{([['100+','paying customers in six months','blue'],['₹0','spent on paid ads','peach'],['Day 1','break-even, on launch day','green'],['40+','features shipped','pink']] as const).map(([v,l,t])=><li key={l} className={'v-'+t}><strong className="hand">{v}</strong><span>{l}</span></li>)}</ul>
+    </div>
+  </section>
+
+  <section id="projects" className="wrap work"><p className="eyebrow">Independent product projects</p><h2>Everyday problems, made simpler</h2>
+    <div className="workgrid">
+      <Link className={cardClass('kart',true)} href="/work/kartcompare"><span className="chip">KartCompare • Consumer Commerce</span><Read/><Laptop src="/work/kart.webp" alt={kart.alt}/><BeforeAfter labels={['Problem','Idea']} before={kart.before} after={kart.after}/></Link>
+      <Link className={cardClass('bloom')} href="/work/bloom"><span className="chip">Bloom • Productivity</span><Read/><Phone src="/work/bloom-phone.webp" alt={bloom.alt}/><BeforeAfter labels={['Problem','Idea']} before={bloom.before} after={bloom.after}/></Link>
+    </div>
+  </section>
+
+  <section id="office" className="wrap office"><p className="eyebrow">Core capabilities</p><h2>One role, every part of the business</h2>
     <ul className="officegrid">{verticals.map(v=><li key={v.title} className={'vcard v-'+v.tint}><span className="tape" aria-hidden="true"/><h3><Link href={'/work/'+v.slug}>{v.title}<ArrowUpRight size={16}/></Link></h3><p className="vfig"><strong className="hand">{v.figure}</strong><span>{v.unit}</span></p><p>{v.text}</p><small>{v.where}</small></li>)}</ul>
     <img className="officelily" src="/stickers/cream-lily.webp" alt="" width={521} height={497}/>
   </section>
 
-  <section id="work" className="wrap work"><p className="eyebrow">Things I’ve built</p><h2>Everyday problems, made simpler.</h2>
-    <div className="workgrid">
-      <Link className={cardClass('athena',true)} href="/work/athenaprep"><span className="chip">AthenaPrep • EdTech • Founder</span><Read/><Laptop src="/work/athena.webp" alt={athena.alt}/><BeforeAfter before={athena.before} after={athena.after}/></Link>
-      <Link className={cardClass('bloom')} href="/work/bloom"><span className="chip">Bloom • Productivity</span><Read/><Phone src="/work/bloom-phone.webp" alt={bloom.alt}/><BeforeAfter before={bloom.before} after={bloom.after}/></Link>
-      <Link className={cardClass('ride')} href="/work/chalak-ride"><span className="chip">Chalak Ride • Mobility</span><Read/><RidePhone/><BeforeAfter labels={['Role','Scale']} before="Product delivery and early operations, alongside the founders." after="**160+ daily ride requests** and 400 verified drivers."/></Link>
-      <Link className={cardClass('kart',true)} href="/work/kartcompare"><span className="chip">KartCompare • Commerce • Product Strategy</span><Read/><Laptop src="/work/kart.webp" alt={kart.alt}/><BeforeAfter before={kart.before} after={kart.after}/></Link>
-    </div>
-    <p className="asof">AthenaPrep figures are from October 2026. The Chalak Ride screen is an illustration.</p>
-  </section>
-
-  <section id="experience" className="experience"><p className="eyebrow">Experience</p><h2>Where Ideas Met Execution</h2>
-    <Experience/>
-  </section>
-
   <section id="numbers" className="wrap numbers"><img className="recap" src="/stickers/recap.webp" alt="Recap" width={849} height={246}/><h2>What changed along the way</h2><Numbers/></section>
 
-  <section id="about" className="about"><p className="eyebrow">Beyond the work</p><h2>From agriculture to the Founder’s Office</h2>
-    <div className="aboutcopy"><p>I studied agriculture, then got curious about how businesses and products work. Building AthenaPrep taught me to do a bit of everything: product, sales, operations and the unglamorous parts in between. That’s what I like about a Founder’s Office. The problem changes every week, and someone has to own it.</p><p>Away from the screen, I’m taking photos, playing badminton or planning the next trip. I also like design, and reading how founders made their hardest decisions.</p></div>
+  <section id="recognition" className="wrap recognition"><p className="eyebrow">Recognition &amp; leadership</p><h2>Beyond the job description</h2>
+    <div className="recgrid"><figure className="polaroid"><img src="/photos/delegate.webp" alt="Prachi at the Women Entrepreneurs conference in New Delhi, wearing a delegate lanyard" width={600} height={600} loading="lazy"/><figcaption>Delegate day ♡</figcaption></figure>
+      {recognition.map(g=><article key={g.title} className={'v-'+g.tint}><span className="tape" aria-hidden="true"/><h3 className="hand">{g.title}</h3><dl>{g.items.map(([h,d])=><div key={h}><dt>{h}</dt><dd>{d}</dd></div>)}</dl></article>)}</div>
+  </section>
+
+  <section id="about" className="about"><p className="eyebrow">Beyond the work</p><h2>Curious by default, hands-on by choice</h2>
+    <div className="aboutcopy"><p>I like working out why something isn’t working, and then fixing it. Building AthenaPrep meant doing a bit of everything: product, pricing, growth, hiring and the unglamorous parts in between. That’s what I like about a Founder’s Office. The problem changes every week, and someone has to own it.</p><p>Away from the screen, I’m taking photos, playing badminton or planning the next trip. I also like design, and reading how founders made their hardest decisions.</p></div>
     <div className="bento">{hobbies.map(({id,title,line,Art})=><article key={id} className={'tile t-'+id}><h3>{title}</h3>{photos[id]?<><img className="tilephoto" src={photos[id]} alt="" width={660} height={666}/></>:<div className="tileart">{id==='photography'?<img src="/stickers/camera.webp" alt="" width={585} height={369}/>:<Art/>}<span className="hand">{line}</span></div>}</article>)}
       <a className="tile t-resume" href={RESUME} download="Prachi_Priya_Resume.pdf"><h3>Check Out My Résumé</h3><img src="/resume/preview.webp" alt="First page of Prachi’s résumé" width={700} height={990} loading="lazy"/></a>
       <article className="tile t-tools"><h3>Some tools I work with</h3><div className="toolreel"><ul>{[0,1].flatMap(k=>tools.map(([name,file])=><li key={name+k} aria-hidden={k===1||undefined}><img src={`/assets/tool-${file}.svg`} alt="" width={40} height={40}/><span>{name}</span></li>))}</ul></div></article>
@@ -90,7 +99,7 @@ export default function Home(){
   </main>
 
   <footer className="sitefooter"><div className="footseam" aria-hidden="true"/><div className="footgraph" aria-hidden="true"/><Months/>
-    <div className="footgrid"><div className="contact"><img className="theend" src="/stickers/the-end.webp" alt="The end" width={834} height={206}/><img className="envelope" src="/stickers/envelope.webp" alt="" width={585} height={540}/><h2>Something to build?<br/><em>Let’s get it moving.</em></h2><p>I’m open to Founder’s Office roles. Tell me what you’re building, or just say hi.</p>
+    <div className="footgrid"><div className="contact"><img className="theend" src="/stickers/the-end.webp" alt="The end" width={834} height={206}/><img className="envelope" src="/stickers/envelope.webp" alt="" width={585} height={540}/><h2>Something to build?<br/><em>Let’s get it moving.</em></h2><p>I’m open to Founder’s Office, Chief of Staff, strategy, operations and growth roles. Tell me what you’re building, or just say hi.</p>
       <div className="pill email"><a href={'mailto:'+EMAIL}><Mail size={16}/>{EMAIL}</a><button onClick={copyEmail}>{copied?<Check size={16}/>:<Copy size={16}/>}<span>{copied?'Copied':'Copy'}</span></button></div>
       <div className="pill email phoneline"><a href={'tel:+91'+PHONE} aria-label={`Call +91 ${PHONE}`}><PhoneIcon size={16}/>+91 {PHONE}</a><a className="wa" href={'https://wa.me/91'+PHONE} target="_blank" rel="noreferrer"><MessageCircle size={16}/>WhatsApp</a></div>
       <div className="footlinks"><a href={LINKEDIN} target="_blank" rel="noreferrer">LinkedIn<ArrowUpRight size={12}/></a><a href={RESUME} download="Prachi_Priya_Resume.pdf">Résumé<ArrowUpRight size={12}/></a></div>

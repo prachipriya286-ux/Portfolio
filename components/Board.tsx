@@ -21,7 +21,7 @@ export default function Board({life}:{life:boolean}){
       <ProjectNote p={projects.kart}/>
       <div className="usp"><Tape/><span>✿ Where I fit best</span><strong>The Founder’s Office</strong></div>
       <div className="stickers">{[['supabase','Supabase'],['claude','Claude'],['chatgpt','ChatGPT'],['figma','Figma']].map(([f,n])=><img key={n} src={`/assets/tool-${f}.svg`} alt={n} width={64} height={64}/>)}</div>
-      <div className="stat stat-a"><Tape/><strong>11,000</strong><span>REGISTERED<br/>USERS</span></div>
+      <div className="stat stat-a"><Tape/><strong>3,000+</strong><span>REGISTERED<br/>USERS</span></div>
       <div className="stat stat-b"><Tape/><strong>65%</strong><span>CHEAPER<br/>LEAD CHECKS</span></div>
       <img className="flower" src="/stickers/lily.webp" alt="" width={515} height={464}/>
       <div className="me"><Polaroid/></div>
