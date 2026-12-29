@@ -14,7 +14,7 @@ export default function Experience(){
   const [on,setOn]=useState(0),job=experience[on];
   return <div className="explayout"><div className="roles">
       {experience.map((e,i)=><article key={e.company} className={i===on?'on':''}>
-        <h3><button aria-expanded={i===on} aria-controls={'role-'+i} onClick={()=>setOn(i)}><span><b>{e.company}</b><small>{e.role}</small></span><time>{e.date}</time><Plus size={20}/></button></h3>
+        <h3><button aria-expanded={i===on} aria-controls={'role-'+i} onClick={()=>setOn(i)}><span><b>{e.company}<i className="sector">{e.sector}</i></b><small>{e.role}</small></span><time>{e.date}</time><Plus size={20}/></button></h3>
         <div className="rolebody" id={'role-'+i} inert={i!==on}><div><p className="date"><CalendarDays size={18}/>{e.date}</p><ul>{e.points.map(p=><li key={p}><Rich text={p}/></li>)}</ul><div className="tags">{e.tags.map(t=><span key={t}>{t}</span>)}</div><Link className="darkpill" href={'/work/'+e.slug}>Read the full story<ArrowRight size={15}/></Link></div></div>
       </article>)}
       <div className="nextup"><p className="washi">NEXT CHAPTER</p><p><b>Open to work.</b> A Founder’s Office role with real ownership, close to the founders and across every team.</p></div>

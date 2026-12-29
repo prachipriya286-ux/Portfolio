@@ -68,15 +68,15 @@ export default function Home(){
 
   <section id="work" className="wrap work"><p className="eyebrow">Entrepreneurial venture</p><h2>AthenaPrep, built from zero</h2>
     <div className="workgrid venture">
-      <Link className={cardClass('athena',true)} href="/work/athenaprep"><span className="chip">AthenaPrep • Founder & Business Builder</span><Read/><Laptop src="/work/athena.webp" alt={athena.alt}/><BeforeAfter before={athena.before} after={athena.after}/></Link>
+      <Link className={cardClass('athena',true)} href="/work/athenaprep"><span className="chip">AthenaPrep • EdTech • Founder & Business Builder</span><Read/><Laptop src="/work/athena.webp" alt={athena.alt}/><BeforeAfter before={athena.before} after={athena.after}/></Link>
       <ul className="vstats">{([['100+','paying customers in six months','blue'],['₹0','spent on paid ads','peach'],['Day 1','break-even, on launch day','green'],['40+','features shipped','pink']] as const).map(([v,l,t])=><li key={l} className={'v-'+t}><strong className="hand">{v}</strong><span>{l}</span></li>)}</ul>
     </div>
   </section>
 
   <section id="projects" className="wrap work"><p className="eyebrow">Independent product projects</p><h2>Everyday problems, made simpler</h2>
     <div className="workgrid">
-      <Link className={cardClass('kart',true)} href="/work/kartcompare"><span className="chip">KartCompare • Consumer Commerce</span><Read/><Laptop src="/work/kart.webp" alt={kart.alt}/><BeforeAfter labels={['Problem','Idea']} before={kart.before} after={kart.after}/></Link>
-      <Link className={cardClass('bloom')} href="/work/bloom"><span className="chip">Bloom • Productivity</span><Read/><Phone src="/work/bloom-phone.webp" alt={bloom.alt}/><BeforeAfter labels={['Problem','Idea']} before={bloom.before} after={bloom.after}/></Link>
+      <Link className={cardClass('kart',true)} href="/work/kartcompare"><span className="chip">KartCompare • E-commerce SaaS</span><Read/><Laptop src="/work/kart.webp" alt={kart.alt}/><BeforeAfter labels={['Problem','Idea']} before={kart.before} after={kart.after}/></Link>
+      <Link className={cardClass('bloom')} href="/work/bloom"><span className="chip">Bloom • Productivity SaaS</span><Read/><Phone src="/work/bloom-phone.webp" alt={bloom.alt}/><BeforeAfter labels={['Problem','Idea']} before={bloom.before} after={bloom.after}/></Link>
     </div>
   </section>
 

@@ -25,7 +25,7 @@ export default function Board({life}:{life:boolean}){
       <div className="stat stat-b"><Tape/><strong>100+</strong><span>PAYING<br/>CUSTOMERS</span></div>
       <img className="flower" src="/stickers/lily.webp" alt="" width={515} height={464}/>
       <div className="me"><Polaroid/></div>
-      <Link className="ridecard" href="/work/chalak-ride"><span className="hand">Chalak Ride<ArrowUpRight/></span><span className="rideview"><RidePhone screen="book"/><RidePhone screen="track"/></span><small>160+ ride requests a day</small></Link>
+      <Link className="ridecard" href="/work/chalak-ride"><span className="pinhead"><span className="hand">Chalak Ride<ArrowUpRight/></span><small>Mobility</small></span><span className="rideview"><RidePhone screen="book"/><RidePhone screen="track"/></span><small>160+ ride requests a day</small></Link>
       <a className="stack" href="#numbers"><i/><i/><span className="stackview"><b>28%</b><em>→</em><b>57%</b></span><span className="hand">+ What changed</span></a>
       <p className="tapmore hand">Tap to<br/>see more<Arrow/></p>
     </Page>:
